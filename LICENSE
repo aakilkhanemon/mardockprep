@@ -1,0 +1,25 @@
+Copyright (c) 2026 Mohammed Emon. All Rights Reserved.
+
+STRICT ACADEMIC EVALUATION LICENSE (PRE-PUBLICATION)
+
+1. Grant of Limited Evaluation Rights
+Permission is hereby granted to academic researchers, peer reviewers, and prospective
+PhD supervisors solely to view and execute this software ("MarDockPrep") for
+non-commercial academic evaluation and verification of the accompanying manuscript.
+
+2. Explicit Prohibitions
+Without prior written permission from the Copyright Holder, you may NOT:
+  (a) Copy, redistribute, sublicense, mirror, or host this source code or its
+      derivations in any public or private repository;
+  (b) Modify, adapt, or create derivative software tools based on this codebase;
+  (c) Use this software, in whole or in part, for commercial purposes, contract
+      research, or proprietary drug discovery pipelines;
+  (d) Incorporate this software or its outputs into any third-party publication,
+      preprint, or patent filing prior to the official peer-reviewed publication of
+      the Author's primary manuscript.
+
+3. Disclaimer of Warranty
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.
