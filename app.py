@@ -383,15 +383,12 @@ tab_home, tab_3d, tab_about, tab_contrib, tab_cite = st.tabs(
     ]
 )
 
-DEMO_MARINE_SMILES = (
-    "Brc1ccc2[nH]cc(-c3ccccc3)c2c1.Cl	Brominated_Indole_Salt
-"
-    "CC(N)Cc1c[nH]c2ccc(Br)cc12	Marine_Bromoalkaloid
-"
-    "CC1=CC(=O)C2=C(O)C=CC=C2C1=O	Marine_Naphthoquinone_PAINS
-"
-    "CC1CC(=O)OC(C)CC(O)C(C)C(=O)C(C)CC(O)C1C	Marine_Macrolide_bRo5"
-)
+DEMO_MARINE_SMILES = "\n".join([
+    "Brc1ccc2[nH]cc(-c3ccccc3)c2c1.Cl\tBrominated_Indole_Salt",
+    "CC(N)Cc1c[nH]c2ccc(Br)cc12\tMarine_Bromoalkaloid",
+    "CC1=CC(=O)C2=C(O)C=CC=C2C1=O\tMarine_Naphthoquinone_PAINS",
+    "CC1CC(=O)OC(C)CC(O)C(C)C(=O)C(C)CC(O)C1C\tMarine_Macrolide_bRo5",
+])
 
 if "smiles_box" not in st.session_state:
     st.session_state["smiles_box"] = DEMO_MARINE_SMILES
