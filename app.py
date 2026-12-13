@@ -1,8 +1,4 @@
-import py_compile
-from google.colab import files
-
-# Using raw string r'''...''' preserves all \n and \t escape sequences intact
-app_code = r'''import io
+import io
 import math
 import zipfile
 import streamlit as st
@@ -685,12 +681,3 @@ with tab_cite:
             4. **PAINS Filters:** Baell, J. B., & Holloway, G. A. (2010). *J. Med. Chem.*, 53(7), 2719–2740.
             """
         )
-'''
-
-with open("app.py", "w") as f:
-    f.write(app_code)
-
-# Syntax check before downloading
-py_compile.compile("app.py", doraise=True)
-print("Syntax verified (0 errors)! Downloading clean app.py...")
-files.download("app.py")
