@@ -1,4 +1,8 @@
-import io
+import py_compile
+from google.colab import files
+
+# Using raw string r'''...''' preserves all \n and \t escape sequences intact
+app_code = r'''import io
 import math
 import zipfile
 import streamlit as st
@@ -16,12 +20,11 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Custom Deep Burgundy & Academic Card Styling (MolSanitizer-Inspired Layout)
+# Custom Deep Burgundy & Academic Card Styling
 # ---------------------------------------------------------------------------
 st.markdown(
     """
     <style>
-    /* Global Page Background & Typography */
     .stApp {
         background-color: #F7F8FA;
         color: #1E293B;
@@ -86,7 +89,7 @@ st.markdown(
         max-width: 760px;
     }
 
-    /* White Elevated Cards for Input & Output Panels */
+    /* White Elevated Cards */
     div[data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FFFFFF;
         border: 1px solid #E2E8F0 !important;
@@ -127,7 +130,6 @@ st.markdown(
         color: #FFFFFF !important;
     }
 
-    /* Monospace SMILES Text Areas */
     textarea {
         font-family: "JetBrains Mono", "Fira Code", monospace !important;
         font-size: 0.88rem !important;
@@ -465,11 +467,10 @@ with tab_home:
                         )
 
                     out_lines = [
-                        f"{row['SMILES']}	{row['ID']}" if include_names else row["SMILES"]
+                        f"{row['SMILES']}\t{row['ID']}" if include_names else row["SMILES"]
                         for _, row in df_2d.iterrows()
                     ]
-                    out_text = "
-".join(out_lines)
+                    out_text = "\n".join(out_lines)
                     st.text_area("Processed Output", value=out_text, height=190, label_visibility="collapsed")
                     st.dataframe(audit_2d, use_container_width=True, hide_index=True)
 
@@ -593,7 +594,7 @@ with tab_about:
                 - **Step 2 — Valency & Aromaticity Sanitization:** Automated kekulization and explicit valence verification (`SanitizeMol`).
                 - **Step 3 — Fragment & Salt Stripping:** Counter-ion and solvent removal via `LargestFragmentChooser`.
                 - **Step 4 — Functional & Tautomer Normalization:** Nitro/sulfoxide standardization and canonical tautomer selection.
-                - **Step 5 — Beyond-Rule-of-5 (bRo5) Gating:** Preserves macrocyclic marine scaffolds ($\text{MW} \le 800\text{ Da}$, $-2 \le \text{cLog}P \le 7$, $\text{TPSA} \le 200\text{ \AA}^2$).
+                - **Step 5 — Beyond-Rule-of-5 (bRo5) Gating:** Preserves macrocyclic marine scaffolds ($\\text{MW} \\le 800\\text{ Da}$, $-2 \\le \\text{cLog}P \\le 7$, $\\text{TPSA} \\le 200\\text{ \\AA}^2$).
                 - **Step 6 — PAINS Exclusion:** Removes pan-assay interference substructures across RDKit `PAINS` A, B, and C catalogs.
                 """
             )
@@ -601,12 +602,12 @@ with tab_about:
             st.subheader("Phase 3–4: Chemical Expansion & 3D Ensemble Refinement")
             st.markdown(
                 """
-                - **Step 7 — Physiological Protonation:** Microspecies enumeration at $\text{pH } 7.4 \pm 0.2$ via `Dimorphite-DL`.
+                - **Step 7 — Physiological Protonation:** Microspecies enumeration at $\\text{pH } 7.4 \\pm 0.2$ via `Dimorphite-DL`.
                 - **Step 8 — Stereochemical Enumeration:** Combinatorial resolution of unassigned chiral centers and $E/Z$ double bonds.
                 - **Step 9 — Macrocyclic 3D Embedding:** Distance geometry embedding (`ETKDGv3`) with experimental macrocycle torsions.
                 - **Step 10 — Valence Audit:** Post-hydrogenation geometry audit (`DetectChemistryProblems`).
                 - **Step 11 — Partial Charge Assignment:** Gasteiger charges (web) or semi-empirical AM1-BCC charges (CLI/OpenFF).
-                - **Steps 12–14 — Minimization & RMSD Pruning:** `MMFF94s`/`UFF` energy relaxation followed by $0.5\text{ \AA}$ heavy-atom RMSD rotamer pruning.
+                - **Steps 12–14 — Minimization & RMSD Pruning:** `MMFF94s`/`UFF` energy relaxation followed by $0.5\\text{ \\AA}$ heavy-atom RMSD rotamer pruning.
                 """
             )
 
@@ -684,3 +685,12 @@ with tab_cite:
             4. **PAINS Filters:** Baell, J. B., & Holloway, G. A. (2010). *J. Med. Chem.*, 53(7), 2719–2740.
             """
         )
+'''
+
+with open("app.py", "w") as f:
+    f.write(app_code)
+
+# Syntax check before downloading
+py_compile.compile("app.py", doraise=True)
+print("Syntax verified (0 errors)! Downloading clean app.py...")
+files.download("app.py")
